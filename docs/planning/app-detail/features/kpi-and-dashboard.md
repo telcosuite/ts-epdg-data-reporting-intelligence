@@ -1,0 +1,197 @@
+# KPI And Dashboard Feature Specification
+
+Reviewed: 2026-06-07
+
+Suite: Enterprise Platform, Data, And Governance
+
+App: [Data, Reporting, And Intelligence](../README.md)
+
+Source module detail: [Modules And Features](../modules-and-features.md)
+
+Feature area slug: `kpi-and-dashboard`
+
+## Feature Intent
+
+Provide governed KPI definitions, metric lineage, dashboards, drill-down views, thresholds, and dashboard certification for executive, commercial, OSS, assurance, capacity, billing, revenue, partner, and platform operations.
+
+This feature applies the Suite 06 lens of govern-to-comply and observe-to-improve through governed data products, lineage, quality, KPI evidence, reporting packs, and AI governance.
+
+## Domain Objects And Decision Rights
+
+| Object or control | Governed lifecycle responsibility |
+| --- | --- |
+| KPI definition | Create, version, validate, approve, operate, evidence, retire, and reconcile the KPI definition within the Data, Reporting, And Intelligence boundary. |
+| metric formula | Create, version, validate, approve, operate, evidence, retire, and reconcile the metric formula within the Data, Reporting, And Intelligence boundary. |
+| dashboard | Create, version, validate, approve, operate, evidence, retire, and reconcile the dashboard within the Data, Reporting, And Intelligence boundary. |
+| threshold | Create, version, validate, approve, operate, evidence, retire, and reconcile the threshold within the Data, Reporting, And Intelligence boundary. |
+| owner approval | Create, version, validate, approve, operate, evidence, retire, and reconcile the owner approval within the Data, Reporting, And Intelligence boundary. |
+| drill-down link | Create, version, validate, approve, operate, evidence, retire, and reconcile the drill-down link within the Data, Reporting, And Intelligence boundary. |
+| certification status | Create, version, validate, approve, operate, evidence, retire, and reconcile the certification status within the Data, Reporting, And Intelligence boundary. |
+
+| Decision right | Accountable control |
+| --- | --- |
+| KPI owner approval | Assigned owner approves, rejects, expires, or escalates KPI owner approval with reason, evidence, SoD check, and audit trail. |
+| formula version promotion | Assigned owner approves, rejects, expires, or escalates formula version promotion with reason, evidence, SoD check, and audit trail. |
+| dashboard certification | Assigned owner approves, rejects, expires, or escalates dashboard certification with reason, evidence, SoD check, and audit trail. |
+| threshold exception | Assigned owner approves, rejects, expires, or escalates threshold exception with reason, evidence, SoD check, and audit trail. |
+| metric retirement | Assigned owner approves, rejects, expires, or escalates metric retirement with reason, evidence, SoD check, and audit trail. |
+
+## Personas, Jobs, And Outcomes
+
+| Persona | Job to be done | Outcome |
+| --- | --- | --- |
+| CDO / data governance owner | sets data product policy, stewardship decision rights, data-quality thresholds, and escalation paths. | Uses KPI definition lifecycle, KPI owner approval evidence, and exception queues to complete the job without direct database access or shadow spreadsheets. |
+| Data product owner | publishes certified data products, contracts, schema versions, SLAs, and consumer obligations. | Uses KPI definition lifecycle, KPI owner approval evidence, and exception queues to complete the job without direct database access or shadow spreadsheets. |
+| Reporting analyst | builds KPI dashboards and reports from certified models without creating shadow operational masters. | Uses KPI definition lifecycle, KPI owner approval evidence, and exception queues to complete the job without direct database access or shadow spreadsheets. |
+| Regulatory reporting owner | assembles submission packs with lineage, retention, approval, and chain-of-custody evidence. | Uses KPI definition lifecycle, KPI owner approval evidence, and exception queues to complete the job without direct database access or shadow spreadsheets. |
+| AI governance owner | approves model use, drift thresholds, explainability evidence, and AI evidence snapshots. | Uses KPI definition lifecycle, KPI owner approval evidence, and exception queues to complete the job without direct database access or shadow spreadsheets. |
+| Data steward | resolves glossary, reference-data, MDM, lineage, and quality exceptions with domain owners. | Uses KPI definition lifecycle, KPI owner approval evidence, and exception queues to complete the job without direct database access or shadow spreadsheets. |
+| Operations manager | uses KPI, quality, reconciliation, and bottleneck evidence to improve telecom journeys. | Uses KPI definition lifecycle, KPI owner approval evidence, and exception queues to complete the job without direct database access or shadow spreadsheets. |
+
+## Core Workflows
+
+| Workflow | Trigger | Validation and decision | Orchestration and handoff | Exception path | Completion evidence |
+| --- | --- | --- | --- | --- | --- |
+| Kpi definition | KPI definition is requested by UI, API, event, schedule, release gate, or control owner. | Validate owner, lifecycle state, tenant/geography boundary, source authority, KPI owner approval, and required evidence. | Orchestrate KPI definition state, publish status events, and hand off tasks to the owning BSS, OSS, platform, security, data, test, or workflow app. | Route missing dependency, failed policy, stale version, or downstream outage to an accountable queue with retry, rollback, compensation, or approval path. | Close only when KPI definition state, audit trail, evidence links, metrics, and downstream acknowledgements are complete. |
+| Dashboard publication | dashboard publication is requested by UI, API, event, schedule, release gate, or control owner. | Validate owner, lifecycle state, tenant/geography boundary, source authority, KPI owner approval, and required evidence. | Orchestrate KPI definition state, publish status events, and hand off tasks to the owning BSS, OSS, platform, security, data, test, or workflow app. | Route missing dependency, failed policy, stale version, or downstream outage to an accountable queue with retry, rollback, compensation, or approval path. | Close only when KPI definition state, audit trail, evidence links, metrics, and downstream acknowledgements are complete. |
+| Lineage review | lineage review is requested by UI, API, event, schedule, release gate, or control owner. | Validate owner, lifecycle state, tenant/geography boundary, source authority, KPI owner approval, and required evidence. | Orchestrate KPI definition state, publish status events, and hand off tasks to the owning BSS, OSS, platform, security, data, test, or workflow app. | Route missing dependency, failed policy, stale version, or downstream outage to an accountable queue with retry, rollback, compensation, or approval path. | Close only when KPI definition state, audit trail, evidence links, metrics, and downstream acknowledgements are complete. |
+| Threshold breach review | threshold breach review is requested by UI, API, event, schedule, release gate, or control owner. | Validate owner, lifecycle state, tenant/geography boundary, source authority, KPI owner approval, and required evidence. | Orchestrate KPI definition state, publish status events, and hand off tasks to the owning BSS, OSS, platform, security, data, test, or workflow app. | Route missing dependency, failed policy, stale version, or downstream outage to an accountable queue with retry, rollback, compensation, or approval path. | Close only when KPI definition state, audit trail, evidence links, metrics, and downstream acknowledgements are complete. |
+
+## Edge Cases
+
+- Executive revenue KPI disagrees with billing close due to late usage rerating: keep source authority, policy decision, exception owner, and downstream handoff visible to the accountable persona.
+- Assurance dashboard drill-down crosses tenant boundary: keep source authority, policy decision, exception owner, and downstream handoff visible to the accountable persona.
+- Partner settlement dashboard uses uncertified usage data: keep source authority, policy decision, exception owner, and downstream handoff visible to the accountable persona.
+
+## Acceptance Criteria
+
+1. **AC-kpi-and-dashboard-01:** Given an authorized persona creates or changes a KPI definition, when the request is submitted, then KPI And Dashboard validates mandatory data, owner, lifecycle state, tenant/geography boundary, policy, source authority, and dependency references before accepting the work.
+2. **AC-kpi-and-dashboard-02:** Given a KPI definition depends on source records mastered by another app, when the dependency is evaluated, then KPI And Dashboard records the master app, source identifier, correlation ID, freshness timestamp, and confidence level rather than copying mutable source data.
+3. **AC-kpi-and-dashboard-03:** Given KPI owner approval is required, when the persona approves, rejects, or escalates the decision, then KPI And Dashboard captures approver, reason code, effective date, expiry, before/after state, and evidence links.
+4. **AC-kpi-and-dashboard-04:** Given KPI definition changes state, when downstream consumers must react, then KPI And Dashboard publishes a versioned event with changed fields, idempotency key, actor, source channel, tenant, and correlation ID.
+5. **AC-kpi-and-dashboard-05:** Given validation fails for metric formula, when the failure is correctable, then KPI And Dashboard opens an exception task with severity, owner, due date, blocked dependency, retry path, and compensating control where needed.
+6. **AC-kpi-and-dashboard-06:** Given an operator searches dashboard, when the record is opened, then KPI And Dashboard shows lifecycle state, related entities, lineage or trace, policy decisions, comments, approvals, evidence, SLA/OLA timers, and allowed next actions.
+7. **AC-kpi-and-dashboard-07:** Given closure is requested, when any downstream handoff, reconciliation, evidence snapshot, or audit requirement is incomplete, then KPI And Dashboard blocks closure or records an approved exception with expiry and accountable owner.
+8. **AC-kpi-and-dashboard-08:** Given reporting, audit, or release evidence is requested, when the report is generated, then KPI And Dashboard exposes metrics for volume, aging, failures, policy overrides, automation rate, data quality or conformance, and completion quality without direct database access.
+
+## Negative Scenarios
+
+| Scenario | Expected behavior |
+| --- | --- |
+| Unauthorized actor attempts to view or mutate KPI definition | deny access, mask sensitive context, and record the policy decision. |
+| Cross-tenant or cross-residency request references KPI definition | block the transaction unless an approved exception and transfer control exist. |
+| Duplicate, stale, late, or out-of-order event changes KPI definition | apply idempotency, source priority, version checks, and replay controls. |
+| Downstream BSS, OSS, security, data, test, workflow, or partner endpoint is unavailable | fail fast for synchronous gates or queue controlled retry for asynchronous work. |
+| Manual override is requested for KPI definition | require reason, approval, expiry, evidence, SoD check, and post-action review. |
+| Retention, legal hold, consent, export control, or privacy policy conflicts with KPI definition | stop deletion, export, masking, or disclosure until the legal or privacy decision is recorded. |
+| Bulk or project-scale update touches many KPI definition records | provide validation preview, partial failure report, rollback strategy, and operator approval before commit. |
+| High-volume operational period stresses KPI definition processing | preserve critical transactions with back-pressure, pagination, async export, queue aging alerts, and runbook escalation. |
+
+## API, Event, And Data Requirements
+
+- Consumes TMF628 Performance, TMF649 Performance Threshold, TMF657 Service Quality, TMF678 Customer Bill, TMF677 Usage Consumption, TMF724 Incident, TMF621 Trouble Ticket, TMF622 Product Order, and cross-suite operational APIs as governed sources.
+- KpiDefinition, DashboardCertification, MetricLineage, DashboardSubscription, and ThresholdInsight extension APIs are required for KPI governance.
+- Command APIs must cover create, update, lifecycle transition, assign, approve, reject, cancel, retry, correct, export, and close where the feature lifecycle uses those actions.
+- Query APIs must cover search, detail, timeline, related entities, work queues, metrics, audit retrieval, evidence retrieval, and dependency status.
+- Events must cover created, updated, stateChanged, exceptionRaised, exceptionResolved, approved, rejected, cancelled, completed, corrected, and evidenceCaptured states where relevant.
+- Every API and event must include tenant, geography or residency context where applicable, actor, source channel, reason code, idempotency key, correlation ID, external reference, and version.
+
+## Integrations And Handoffs
+
+- BSS and OSS source APIs/events: consume or publish only through governed APIs, events, adapters, projections, certified data products, or workflow tasks; direct database coupling remains out of scope.
+- data catalog and lakehouse: consume or publish only through governed APIs, events, adapters, projections, certified data products, or workflow tasks; direct database coupling remains out of scope.
+- MDM platform: consume or publish only through governed APIs, events, adapters, projections, certified data products, or workflow tasks; direct database coupling remains out of scope.
+- data quality engine: consume or publish only through governed APIs, events, adapters, projections, certified data products, or workflow tasks; direct database coupling remains out of scope.
+- BI/dashboard tools: consume or publish only through governed APIs, events, adapters, projections, certified data products, or workflow tasks; direct database coupling remains out of scope.
+- AI/model registry: consume or publish only through governed APIs, events, adapters, projections, certified data products, or workflow tasks; direct database coupling remains out of scope.
+- GRC and regulatory portals: consume or publish only through governed APIs, events, adapters, projections, certified data products, or workflow tasks; direct database coupling remains out of scope.
+- workflow engine: consume or publish only through governed APIs, events, adapters, projections, certified data products, or workflow tasks; direct database coupling remains out of scope.
+- event mesh: consume or publish only through governed APIs, events, adapters, projections, certified data products, or workflow tasks; direct database coupling remains out of scope.
+- SIEM audit feeds: consume or publish only through governed APIs, events, adapters, projections, certified data products, or workflow tasks; direct database coupling remains out of scope.
+
+## Security, Privacy, Compliance, And Controls
+
+- Enforce least privilege, separation of duties, tenant isolation, data minimization, purpose limitation, retention, legal hold, export control, and immutable audit for every material action.
+- Mask or tokenize PII, customer, partner, security, revenue, credential, and network-sensitive data unless the persona has explicit policy permission and purpose.
+- Preserve chain of custody for approvals, exceptions, regulatory evidence, AI/model evidence, privileged operations, and support access where the feature touches those controls.
+- Reuse KYC, fraud, customer, billing, usage, inventory, or security evidence only through governed references, not copied operational master records.
+
+## Test Approach
+
+Test this feature with unit, API contract, event replay and idempotency, workflow, data reconciliation, security and permission, accessibility and localization, E2E journey, operational-readiness, and regression tests. Include the suite gap-review closure addendum scenarios as mandatory test cases when present.
+
+## Non-Functional Requirements
+
+- lineage completeness >= 99 percent for certified outputs.
+- data-quality scorecards refreshed within agreed report windows.
+- tenant and data-residency isolation on every dataset and export.
+- immutable evidence snapshots for regulatory and AI approvals.
+- back-pressure and replay for CDC/event pipelines.
+- Audit records, evidence snapshots, and lifecycle state changes must be tamper-evident and queryable by authorized audit and operations personas.
+- Bulk, replay, export, and backfill operations must provide preview, throttling, partial failure reporting, rollback or repair strategy, and operator evidence.
+
+## Observability And Operations
+
+- Dashboards must show KPI definition volume, state distribution, queue aging, failures, retries, manual overrides, policy rejections, downstream latency, and completion quality.
+- Alerts must trigger for stuck KPI definition workflows, integration outages, event publication failures, evidence gaps, unusual access patterns, SLA/OLA breach risk, and reconciliation mismatches.
+- Logs and traces must include tenant, channel, actor, feature slug, lifecycle state, policy decision, source system, external reference, idempotency key, and correlation ID.
+- Runbooks must define retry, replay, rollback, compensation, emergency break-glass, customer/partner communication, and escalation owner where those actions apply.
+
+## Test And Certification Approach
+
+- Unit and policy tests cover field validation, lifecycle transitions, role permissions, SoD, duplicate detection, and decision outcomes.
+- API and event contract tests verify schemas, error models, idempotency, pagination, filtering, version compatibility, and TMF-aligned payloads where TMF APIs apply.
+- Workflow tests cover happy path, approval, rejection, exception, cancellation, retry, rollback, compensation, timeout, and closure evidence.
+- Security and privacy tests cover tenant isolation, masking, export controls, retention/legal hold, malicious payloads, unauthorized access, and audit immutability.
+- Performance and resilience tests cover realistic telecom volumes, batch or event replay, queue back-pressure, downstream outage, and recovery runbooks.
+
+## Out Of Scope And Boundaries
+
+- Data, Reporting, And Intelligence does not become the master of operational entities assigned to BSS, OSS, digital, partner, security, test, workflow, or external enterprise systems in the data mastery document.
+- Direct writes to another app database, undocumented extension APIs, spreadsheet control, hidden manual reconciliation, and vendor-specific assumptions are out of scope.
+- External systems such as ERP, HR, legal matter management, SIEM/SOAR, GRC, payment gateways, tax engines, network controllers, and clearinghouses remain integration boundaries unless a future product decision brings them in scope.
+
+## Feature Detail Review Implementation Alignment (2026-06-14)
+
+Source: [App Feature Detail Review Alignment](README.md#feature-detail-review-alignment-2026-06-14) and [Suite Feature Detail Review](../../feature-detail-review.md).
+
+Apply this app review scope to this feature: certified data product SLAs, consumer-impact incidents, immutable regulatory snapshots, AI outcome monitoring, MDM survivorship disputes, and reconciliation workflows.
+
+Implementation updates required for this feature:
+
+- Re-check the core workflows and add or adjust happy paths, approval paths, exception queues, rollback or compensation behavior, and handoffs so the review scope is directly represented in build stories.
+- Add or refine UI workbench expectations, including operator queues, evidence panels, policy decision traces, preview/simulation views, and status dashboards where this feature owns the behavior.
+- Add or refine command APIs, query APIs, events, app-owned data fields, DDL gap notes, and integration handoffs needed to support the review scope without crossing app data ownership boundaries.
+- Add acceptance criteria for source authority, tenant and residency controls, lifecycle state, approval evidence, idempotency, correlation IDs, SLA/OLA timers, and downstream acknowledgement where applicable.
+- Add negative scenarios for stale data, duplicate events, policy denial, missing evidence, downstream outage, unauthorized access, bulk/replay risk, and manual override misuse.
+- Extend tests to include happy path, negative path, edge case, API contract, event replay, data reconciliation, security, accessibility, observability, runbook, and release-gate evidence for the review scope.
+
+## Build-Ready Refinement (2026-06-14)
+
+This refinement converts the feature review material for KPI And Dashboard into delivery slices that can become epics, stories, API contracts, migrations, and test cases. Treat Data, Reporting, And Intelligence as the owning application for this feature within Suite Enterprise Platform, Data, And Governance and schema `data_reporting_intelligence`.
+
+| Workstream | Build-ready delivery guidance |
+| --- | --- |
+| UX and workflow | Build the KPI And Dashboard workbench for CDO / data governance owner, Data product owner, Reporting analyst, Regulatory reporting owner, AI governance owner, Data steward. Include search or intake, guided validation, detail view, lifecycle timeline, decision panel, evidence drawer, exception queue, bulk or replay controls where relevant, saved filters, SLA/OLA aging, empty/error states, and role-aware masking. The UI must expose approve, reject, promote, correct, operate, retire, and reconcile KPI definition and block closure when required evidence, approval, reconciliation, or downstream acknowledgement is missing. |
+| API and events | Implement command and query APIs around kpi-and-dashboard using TMF628, TMF649, TMF657, TMF678, TMF677, TMF724, TMF621, TMF622. Command APIs must cover create, update, lifecycle transition, assign, approve, reject, cancel, retry, correct, export, and close where the feature lifecycle uses those actions. Query APIs must cover search, detail, timeline, related entities, work queues, metrics, audit retrieval, evidence retrieval, and dependency status. Events must cover created, updated, stateChanged, exceptionRaised, exceptionResolved, approved, rejected, cancelled, completed, corrected, and evidenceCaptured states where relevant. KpiDefinition, DashboardCertification, MetricLineage, DashboardSubscription, and ThresholdInsight extension APIs are required for KPI governance. Every command, query, and event must carry tenant/brand/market where applicable, actor, source channel, reason code, idempotency key, correlation ID, external reference, lifecycle state, and version metadata. |
+| Data and controls | Persist KPI definition, metric formula, dashboard inside `data_reporting_intelligence` with typed lifecycle, owner, status reason, timestamps, policy decision, source freshness, confidence, old/new value, evidence, and reconciliation fields. Data, Reporting, And Intelligence owns the app-local lifecycle and evidence records for KPI And Dashboard; consumers must use APIs, events, projections, workflow tasks, or certified data products. Keep TMF payloads, extension characteristics, imported evidence, and low-stability metadata in JSONB while promoting operationally searched lifecycle fields to typed columns. |
+| Integration and handoff | Exchange metric formula, dashboard, threshold, owner approval with BSS and OSS source APIs/events, data catalog and lakehouse, MDM platform, data quality engine, BI/dashboard tools only through APIs, events, workflow tasks, governed projections, adapters, evidence packages, or certified data products. Show source owner, freshness, confidence, dependency state, retry status, blocked consumer, and completion evidence so the app does not create shadow mastership or direct cross-schema coupling. |
+| Security, privacy, and compliance | Enforce RBAC/ABAC, tenant and residency boundaries, least privilege, separation of duties, masking, purpose limitation, retention, legal hold, export control, manual override expiry, immutable audit, and evidence chain of custody for KPI And Dashboard. Sensitive customer, revenue, partner, security, network, credential, or regulatory evidence must be masked unless the persona has explicit operational purpose. |
+| Tests and operations | Create unit, API contract, event replay/idempotency, workflow, integration, migration, data reconciliation, security/privacy, accessibility/localization, performance, dashboard, alert, and runbook tests for KPI And Dashboard. Cover happy path, assisted path, automated path, exception path, bulk/project path, stale or duplicate input, downstream outage, policy denial, manual override, and reconciliation mismatch. Use the existing review scope - certified data product SLAs, consumer-impact incidents, immutable regulatory snapshots, AI outcome monitoring, MDM survivorship disputes, and reconciliation workflows. - as mandatory backlog and test evidence. |
+
+Implementation notes:
+
+- Treat Data, Reporting, And Intelligence as the lifecycle owner for KPI definition, metric formula, dashboard; referenced data such as metric formula, dashboard, threshold, owner approval must remain references, snapshots, projections, evidence packages, or consumer acknowledgements unless the source file explicitly gives this app mastership.
+- Make TMF alignment visible in every story: use named TMF resources where they fit, document non-TMF extension APIs with OpenAPI, and keep extension payloads compatible with TMF-style identifiers, lifecycle state, related entities, pagination, errors, and event envelopes.
+- Build UI and API behavior around decision evidence, not only CRUD: surface the permitted next actions, policy decision, state reason, owner, SLA/OLA timer, blocked dependency, retry or compensation path, and closure proof.
+- Add development tasks for route/page/component work, command/query handlers, DTO validation, entity/repository/migration changes, outbox/event contracts, projection refresh, privacy/security checks, and operational dashboards.
+- Definition-of-done evidence must show downstream consumers can use published state through APIs, events, projections, workflow tasks, or certified data products without direct database reads or manual spreadsheet reconciliation.
+
+## Definition Of Done
+
+- Product owner has accepted KPI definition lifecycle behavior, personas, journeys, negative scenarios, and operational evidence.
+- Architecture owner has confirmed ODA boundary, private app database ownership, TMF API use, extension API contract, event contract, and data mastership alignment.
+- QA and certification owner has automated or documented happy path, exception, rollback, retry, security, privacy, API contract, event contract, and performance tests.
+- Operations/SRE owner has dashboards, alerts, runbooks, error budgets, replay/retry procedures, and support handoff for KPI definition.
+- Data governance owner has lineage, data quality, retention, residency, glossary, or evidence controls needed by Data, Reporting, And Intelligence.
+- Security, compliance, and legal owners have approved least privilege, SoD, audit immutability, privacy, lawful request, export, retention, and evidence chain requirements where applicable.
